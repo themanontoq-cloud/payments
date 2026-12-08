@@ -1,0 +1,33 @@
+name: Mod bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Java einrichten
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Repository herunterladen
+        uses: actions/checkout@v4
+
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Mod bauen
+        run: gradle build --stacktrace
+
+      - name: Mod speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: PayEffects-Mod
+          path: build/libs/*.jar
+          
