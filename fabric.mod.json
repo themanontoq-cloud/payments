@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "payeffects",
+  "version": "1.0.0",
+  "name": "Pay Effects",
+  "description": "Animationen, wenn dir jemand Geld mit /pay schickt.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.payeffects.PayEffects"],
+    "modmenu": ["de.payeffects.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": { "modmenu": "*" }
+}
